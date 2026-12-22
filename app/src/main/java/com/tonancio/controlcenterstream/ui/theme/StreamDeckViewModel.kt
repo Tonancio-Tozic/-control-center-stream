@@ -18,15 +18,35 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
-class StreamDeckViewModel : ViewModel() {
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import com.tonancio.controlcenterstream.data.preferences.UserPreferencesRepository
 
-    // Estado privado mutable (solo el ViewModel puede modificarlo)
+class StreamDeckViewModel(application: Application) : AndroidViewModel(application) {
+    // Se crea una instancia del repositorio usando el contexto global de la app
+    private val repository = UserPreferencesRepository(application.applicationContext)
+
+    //Variables de estado para la IP
     private val _lastAction = MutableStateFlow("Esperando una orden")
     private val _serverIp = MutableStateFlow("192.168.1.10:5000")
     val serverIp : StateFlow<String> = _serverIp.asStateFlow()
 
+    init {
+        // Se carga automaticamente la IP guardada en el DataStore
+        viewModelScope.launch {
+            repository.serverIp.collect { ip ->
+                _serverIp.value = ip
+            }
+        }
+        startNowPlayingPolling()
+    }
+
+    // A editar la IP, se guarda en el DataStore de forma permanente
     fun onIpChanged(newIp:String) {
         _serverIp.value = newIp
+        viewModelScope.launch {
+            repository.saveServerIp(newIp)
+        }
     }
 
     // Estado público inmutable (la UI solo puede LEERLO)
