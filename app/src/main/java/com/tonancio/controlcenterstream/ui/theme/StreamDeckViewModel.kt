@@ -18,14 +18,17 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
+
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import com.tonancio.controlcenterstream.data.preferences.UserPreferencesRepository
 
-class StreamDeckViewModel(application: Application) : AndroidViewModel(application) {
-    // Se crea una instancia del repositorio usando el contexto global de la app
-    private val repository = UserPreferencesRepository(application.applicationContext)
-
+@HiltViewModel
+class StreamDeckViewModel @Inject constructor(
+    private val repository: UserPreferencesRepository
+) : ViewModel(){
     //Variables de estado para la IP
     private val _lastAction = MutableStateFlow("Esperando una orden")
     private val _serverIp = MutableStateFlow("192.168.1.10:5000")

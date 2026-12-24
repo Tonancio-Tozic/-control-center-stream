@@ -27,12 +27,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.material3.OutlinedTextField
+import androidx.hilt.navigation.compose.hiltViewModel
 
 @Preview
 @Composable
 fun StreamDeckScreen(modifier: Modifier = Modifier) {
 
-    val viewModel: StreamDeckViewModel = viewModel()
+    val viewModel: StreamDeckViewModel = hiltViewModel()
     val lastAction by viewModel.lastAction.collectAsState()
     val buttons = viewModel.buttons
     val nowPlaying by viewModel.nowPlaying.collectAsState()
