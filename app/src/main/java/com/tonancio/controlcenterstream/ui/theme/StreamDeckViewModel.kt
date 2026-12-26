@@ -9,10 +9,12 @@ import com.tonancio.controlcenterstream.models.ButtonCategory
 import com.tonancio.controlcenterstream.models.DeckButtonConfig
 import com.tonancio.controlcenterstream.models.NowPlayingState
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
@@ -30,6 +32,8 @@ class StreamDeckViewModel @Inject constructor(
 
     private val _nowPlaying = MutableStateFlow(NowPlayingState())
     val nowPlaying: StateFlow<NowPlayingState> = _nowPlaying.asStateFlow()
+
+    private var pollingJob: Job? = null
 
     val vlcColor = Color(0xFFFF8800)   // Naranja VLC
     val twitchColor = Color(0xFF9146FF) // Morado Twitch
@@ -71,16 +75,21 @@ class StreamDeckViewModel @Inject constructor(
         }
     }
 
-    private fun startNowPlayingPolling() {
-        viewModelScope.launch {
-            while (true) {
+    fun startNowPlayingPolling() {
+        pollingJob?.cancel()
+        pollingJob = viewModelScope.launch {
+            while (isActive) {
                 fetchPlayerState()
                 delay(2000)
             }
         }
     }
 
-    private suspend fun fetchPlayerState() {
+    fun stopNowPlayingPolling() {
+        pollingJob?.cancel()
+    }
+
+    suspend fun fetchPlayerState() {
         val response = networkClient.getRequest(_serverIp.value, "/player")
         _nowPlaying.value = NowPlayingState(
             title = if (response.title.isBlank()) "Sin reproducción" else response.title,
