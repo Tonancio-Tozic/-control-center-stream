@@ -15,6 +15,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.tonancio.controlcenterstream.ui.theme.ControlCenterStreamTheme
+import com.tonancio.controlcenterstream.ui.theme.MainAppLayout
 import com.tonancio.controlcenterstream.ui.theme.SettingsScreen
 
 
@@ -34,27 +35,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            ControlCenterStreamTheme {
-                val navController = rememberNavController()
 
-                NavHost(
-                    navController = navController,
-                    startDestination = Screen.Deck.name
-                ) {
-                    composable(Screen.Deck.name) {
-                        StreamDeckScreen(
-                            onSettingsClick = { navController.navigate(Screen.Settings.name) })
-                    }
-                    composable(Screen.Settings.name) {
-                        val viewModel: StreamDeckViewModel = hiltViewModel()
-                        val serverIp by viewModel.serverIp.collectAsState()
-                        SettingsScreen(
-                            serverIp = serverIp,
-                            onIpChanged = { newIp -> viewModel.onIpChanged(newIp) },
-                            onBackClick = { navController.popBackStack() })
-                    }
-                }
-            }
+            MainAppLayout()
         }
     }
 }
