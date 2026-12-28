@@ -4,23 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.rememberNavController
-import com.tonancio.controlcenterstream.ui.theme.ControlCenterStreamTheme
 import com.tonancio.controlcenterstream.ui.theme.MainAppLayout
-import com.tonancio.controlcenterstream.ui.theme.SettingsScreen
-
-
-import com.tonancio.controlcenterstream.ui.theme.StreamDeckScreen
-import com.tonancio.controlcenterstream.ui.theme.StreamDeckViewModel
 import dagger.hilt.android.AndroidEntryPoint
 
 
