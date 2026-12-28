@@ -1,4 +1,4 @@
-package com.tonancio.controlcenterstream.ui.theme
+package com.tonancio.controlcenterstream.ui.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

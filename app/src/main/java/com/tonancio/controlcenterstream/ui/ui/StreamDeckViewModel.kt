@@ -1,4 +1,4 @@
-package com.tonancio.controlcenterstream.ui.theme
+package com.tonancio.controlcenterstream.ui.ui
 
 import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel

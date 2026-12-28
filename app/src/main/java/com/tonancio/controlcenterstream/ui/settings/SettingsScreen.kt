@@ -1,4 +1,4 @@
-package com.tonancio.controlcenterstream.ui.theme
+package com.tonancio.controlcenterstream.ui.settings
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
