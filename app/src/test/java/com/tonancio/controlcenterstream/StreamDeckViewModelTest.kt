@@ -69,10 +69,14 @@ class StreamDeckViewModelTest {
 
     @Test
     fun `when IP is changed, repository saves new IP`() = runTest {
+        // 1. ACTUAR (Ejecutamos la acción en el ViewModel)
         viewModel.onIpChanged("10.0.0.5:5000")
         testScheduler.runCurrent()
 
+        // 2. VERIFICAR EL ESTADO (El valor en memoria cambió)
         assertEquals("10.0.0.5:5000", viewModel.serverIp.value)
+
+        // 3. VERIFICAR LA ACCIÓN (El repositorio fue llamado)
         coVerify { repository.saveServerIp("10.0.0.5:5000") }
     }
 }
