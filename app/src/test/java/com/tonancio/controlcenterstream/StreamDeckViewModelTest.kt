@@ -48,7 +48,7 @@ class StreamDeckViewModelTest {
 
     @Test
     fun `when button is pressed, lastAction updates with network response`() = runTest {
-        val mockButton = DeckButtonConfig(1, "Clear Chat", "/clearchat", ButtonCategory.TWITCH, Color.Magenta)
+        val mockButton = DeckButtonConfig(1, "Clear Chat", "/clearchat", Color.Magenta)
         coEvery { networkClient.getRequest("192.168.1.10:5000", "/clearchat") } returns ApiResponse(ok = true, message = "Chat limpiado 🧹")
 
         viewModel.onButtonPressed(mockButton)

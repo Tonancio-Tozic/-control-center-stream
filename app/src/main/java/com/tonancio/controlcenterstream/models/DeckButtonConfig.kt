@@ -11,7 +11,6 @@ data class DeckButtonConfig(
     val id: Int,
     val title: String,
     val actionText: String,
-    val category: ButtonCategory,
     val color: Color
 )
 

@@ -26,6 +26,7 @@ import com.tonancio.controlcenterstream.Screen
 import com.tonancio.controlcenterstream.ui.components.StreamDeckRailButton
 import com.tonancio.controlcenterstream.ui.deck.StreamDeckScreen
 import com.tonancio.controlcenterstream.ui.deck.StreamDeckViewModel
+import com.tonancio.controlcenterstream.ui.scenes.ScenesScreen
 import com.tonancio.controlcenterstream.ui.settings.SettingsScreen
 import com.tonancio.controlcenterstream.ui.theme.ControlCenterStreamTheme
 
@@ -43,16 +44,16 @@ fun MainAppLayout() {
                 StreamDeckRailButton(
                     title = "Escenas",
                     icon = Icons.Default.AutoAwesomeMosaic,
-                    isSelected = currentRoute == Screen.Deck.name,
+                    isSelected = currentRoute == Screen.Scenes.name,
                     selectedColor = Color(0xFF6EA7FD),
-                    onClick = { navController.navigate(Screen.Deck.name) }
+                    onClick = { navController.navigate(Screen.Scenes.name) }
                 )
                 StreamDeckRailButton(
                     title = "Musica",
                     icon = Icons.Default.Audiotrack,
-                    isSelected = false,
+                    isSelected = currentRoute == Screen.Deck.name,
                     selectedColor = Color(0xFF2DD279),
-                    onClick = { /* TODO */ }
+                    onClick = { navController.navigate(Screen.Deck.name) }
                 )
                 StreamDeckRailButton(
                     title = "Twitch",
@@ -84,7 +85,7 @@ fun MainAppLayout() {
             ) {
                 NavHost(
                     navController = navController,
-                    startDestination = Screen.Deck.name
+                    startDestination = Screen.Scenes.name
                 ) {
                     composable(Screen.Deck.name) {
                         StreamDeckScreen(
@@ -98,6 +99,11 @@ fun MainAppLayout() {
                             serverIp = serverIp,
                             onIpChanged = { newIp -> viewModel.onIpChanged(newIp) },
                             onBackClick = { navController.popBackStack() }
+                        )
+                    }
+                    composable(Screen.Scenes.name) {
+                        ScenesScreen(
+                            modifier = Modifier.fillMaxSize()
                         )
                     }
                 }

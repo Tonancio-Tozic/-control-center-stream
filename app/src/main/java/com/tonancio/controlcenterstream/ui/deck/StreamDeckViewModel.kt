@@ -39,16 +39,16 @@ class StreamDeckViewModel @Inject constructor(
     val twitchColor = Color(0xFF9146FF) // Morado Twitch
 
     val buttons = listOf(
-        DeckButtonConfig(1, "⏯️ Play/Pause", "/pause", ButtonCategory.VLC_SR, vlcColor),
-        DeckButtonConfig(2, "⏭️ Next", "/next", ButtonCategory.VLC_SR, vlcColor),
-        DeckButtonConfig(3, "⏮️ Previous", "/previous", ButtonCategory.VLC_SR, vlcColor),
-        DeckButtonConfig(4, "Boton Pendiente", "", ButtonCategory.VLC_SR, twitchColor),
-        DeckButtonConfig(5, "Boton Pendiente", "", ButtonCategory.VLC_SR, twitchColor),
-        DeckButtonConfig(6, "📡 Ping PC", "/ping", ButtonCategory.VLC_SR, vlcColor),
-        DeckButtonConfig(7, "Pendiente", "/ping", ButtonCategory.VLC_SR, vlcColor),
-        DeckButtonConfig(8, "Pendiente", "/ping", ButtonCategory.VLC_SR, vlcColor),
-        DeckButtonConfig(9, "Pendiente", "/ping", ButtonCategory.VLC_SR, vlcColor),
-        DeckButtonConfig(10, "Pendiente", "/ping", ButtonCategory.VLC_SR, vlcColor),
+        DeckButtonConfig(1, "⏯️ Play/Pause", "/pause", vlcColor),
+        DeckButtonConfig(2, "⏭️ Next", "/next", vlcColor),
+        DeckButtonConfig(3, "⏮️ Previous", "/previous", vlcColor),
+        DeckButtonConfig(4, "Boton Pendiente", "", twitchColor),
+        DeckButtonConfig(5, "Boton Pendiente", "", twitchColor),
+        DeckButtonConfig(6, "📡 Ping PC", "/ping", vlcColor),
+        DeckButtonConfig(7, "Pendiente", "/ping", vlcColor),
+        DeckButtonConfig(8, "Pendiente", "/ping", vlcColor),
+        DeckButtonConfig(9, "Pendiente", "/ping", vlcColor),
+        DeckButtonConfig(10, "Pendiente", "/ping", vlcColor),
     )
 
     init {
