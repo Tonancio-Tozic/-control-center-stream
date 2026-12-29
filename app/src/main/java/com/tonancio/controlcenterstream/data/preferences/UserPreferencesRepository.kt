@@ -16,6 +16,7 @@ class UserPreferencesRepository (private val context: Context){
     // 2. Definimos las llaves únicas para guardar los datos
     companion object {
         private val SERVER_IP_KEY = stringPreferencesKey("server_ip")
+        private val SERVER_OBS_IP_KEY = stringPreferencesKey("server_obs_ip")
     }
 
     // 3. Leer la IP como un Flow asíncrono (devuelve "192.168.1.10:5000" por defecto si no existe)
@@ -27,6 +28,17 @@ class UserPreferencesRepository (private val context: Context){
     suspend fun saveServerIp(newIp: String) {
         context.dataStore.edit { preferences ->
             preferences[SERVER_IP_KEY] = newIp
+        }
+    }
+
+    val serverIpOBS: Flow<String> = context.dataStore.data.map { preferences ->
+        preferences[SERVER_OBS_IP_KEY] ?: "192.168.1.10:4455"
+    }
+
+    suspend fun serverIpOBS(newIp:String) {
+        context.dataStore.edit {
+            preferences ->
+            preferences[SERVER_OBS_IP_KEY] = newIp
         }
     }
 }
