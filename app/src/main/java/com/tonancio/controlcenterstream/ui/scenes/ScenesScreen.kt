@@ -1,5 +1,6 @@
 package com.tonancio.controlcenterstream.ui.scenes
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import com.tonancio.controlcenterstream.ui.components.StreamDeckButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesomeMosaic
+import androidx.compose.material.icons.filled.FiberManualRecord
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.MicOff
+import androidx.compose.material.icons.filled.RadioButtonUnchecked
+import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material.icons.filled.VideocamOff
 
 
 @Composable
@@ -37,10 +44,18 @@ fun ScenesScreen(
     val scenes = viewModel.scenes
     val controls = viewModel.controls
     val activeSceneId by viewModel.activeSceneId.collectAsState()
+    val activeMic by viewModel.activeMic.collectAsState()
+    val activeCam by viewModel.activeCam.collectAsState()
+    val activeRec by viewModel.activeRec.collectAsState()
+
+    val micColorOn = Color(0xFF37B975)
+    val micColorOff = Color(0xFFC6202F)
+
 
     Column(
         modifier = modifier
             .fillMaxSize()
+            .background(Color(0xFF0F0F14))
             .padding(16.dp)
     ) {
         // 1. SECCIÓN SUPERIOR: Ocupa todo el espacio disponible arriba
@@ -53,7 +68,8 @@ fun ScenesScreen(
                 text = "Escenas",
                 fontSize = 28.sp,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(bottom = 8.dp)
+                modifier = Modifier.padding(bottom = 8.dp),
+                color = Color(0xFF6EA7FD)
             )
 
             LazyHorizontalGrid(
@@ -66,6 +82,7 @@ fun ScenesScreen(
                     StreamDeckButton(
                         text = sceneConfig.title,
                         backgroundColor = if (isSelected) sceneConfig.color else Color(0xFF1C1C24),
+                        icon = sceneConfig.icon,
                         onClick = {
                             viewModel.onSceneSelected(sceneConfig)
                         },
@@ -84,18 +101,44 @@ fun ScenesScreen(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            controls.forEach { control ->
-                StreamDeckButton(
-                    text = control.title,
-                    backgroundColor = control.color,
-                    onClick = {
-                        viewModel.onControlPressed(control)
-                    },
-                    aspectRatio = null,
-                    modifier = Modifier.border(width = 1.dp, color = Color.Black).weight(1f),
-                    icon = Icons.Default.AutoAwesomeMosaic
-                )
-            }
+            StreamDeckButton(
+                text = if (activeMic) "Microfono Abierto" else "Microfono Muteado",
+                backgroundColor = Color(0xFF1C1C24),
+                accentColor = if (activeMic) micColorOn else micColorOff,
+                icon = if (activeMic) Icons.Default.Mic else Icons.Default.MicOff,
+                onClick = {
+                    viewModel.toggleActiveMic()
+                },
+                aspectRatio = null,
+                modifier = Modifier.weight(1f)
+
+            )
+
+            StreamDeckButton(
+                text = if (activeCam) "Camara Encendida" else "Camara Apagada",
+                backgroundColor = Color(0xFF1C1C24),
+                accentColor = if (activeCam) micColorOn else micColorOff,
+                icon = if (activeCam) Icons.Default.Videocam else Icons.Default.VideocamOff,
+                onClick = {
+                    viewModel.toggleActiveCam()
+                },
+                aspectRatio = null,
+                modifier = Modifier.weight(1f)
+
+            )
+
+
+            StreamDeckButton(
+                text = if (activeRec) "Grabando..." else "Grabar",
+                backgroundColor = Color(0xFF1C1C24),
+                accentColor = if (activeRec) micColorOn else micColorOff,
+                icon = if (activeRec) Icons.Default.FiberManualRecord else Icons.Default.RadioButtonUnchecked,                onClick = {
+                    viewModel.toggleActiveRec()
+                },
+                aspectRatio = null,
+                modifier = Modifier.weight(1f)
+
+            )
         }
     }
 }

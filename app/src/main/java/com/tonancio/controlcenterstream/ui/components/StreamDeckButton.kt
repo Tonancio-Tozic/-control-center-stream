@@ -1,6 +1,7 @@
 package com.tonancio.controlcenterstream.ui.components
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -47,7 +48,9 @@ fun StreamDeckButton(
             contentAlignment = Alignment.Center
         ) {
 
-            Column() {
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center) {
 
                 if (icon != null) {
                     Icon(

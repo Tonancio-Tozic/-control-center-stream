@@ -12,6 +12,7 @@ import androidx.compose.material.icons.filled.Message
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Speaker
 import androidx.compose.material3.NavigationRail
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -34,77 +35,83 @@ import com.tonancio.controlcenterstream.ui.theme.ControlCenterStreamTheme
 fun MainAppLayout() {
     val navController = rememberNavController()
     ControlCenterStreamTheme {
-        Row(modifier = Modifier.fillMaxSize()) {
-            NavigationRail(
-                modifier = Modifier.verticalScroll(rememberScrollState())
-            ) {
-                val navBackStackEntry by navController.currentBackStackEntryAsState()
-                val currentRoute = navBackStackEntry?.destination?.route
+        Surface(
+            modifier = Modifier.fillMaxSize(),
+            color = Color(0xFF0F0F14) // Color oscuro espacial continuo
+        ) {
 
-                StreamDeckRailButton(
-                    title = "Escenas",
-                    icon = Icons.Default.AutoAwesomeMosaic,
-                    isSelected = currentRoute == Screen.Scenes.name,
-                    selectedColor = Color(0xFF6EA7FD),
-                    onClick = { navController.navigate(Screen.Scenes.name) }
-                )
-                StreamDeckRailButton(
-                    title = "Musica",
-                    icon = Icons.Default.Audiotrack,
-                    isSelected = currentRoute == Screen.Deck.name,
-                    selectedColor = Color(0xFF2DD279),
-                    onClick = { navController.navigate(Screen.Deck.name) }
-                )
-                StreamDeckRailButton(
-                    title = "Twitch",
-                    icon = Icons.Default.Message,
-                    isSelected = false,
-                    selectedColor = Color(0xFFC19AFC),
-                    onClick = { /* TODO */ }
-                )
-                StreamDeckRailButton(
-                    title = "Audio",
-                    icon = Icons.Default.Speaker,
-                    isSelected = false,
-                    selectedColor = Color(0xFFFDA13A),
-                    onClick = { /* TODO */ }
-                )
-                StreamDeckRailButton(
-                    title = "Ajustes",
-                    icon = Icons.Default.Settings,
-                    isSelected = currentRoute == Screen.Settings.name,
-                    selectedColor = Color(0xFFA5A8B7),
-                    onClick = { navController.navigate(Screen.Settings.name) }
-                )
-            }
-
-            Box(
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxSize()
-            ) {
-                NavHost(
-                    navController = navController,
-                    startDestination = Screen.Scenes.name
+            Row(modifier = Modifier.fillMaxSize()) {
+                NavigationRail(
+                    modifier = Modifier.verticalScroll(rememberScrollState())
                 ) {
-                    composable(Screen.Deck.name) {
-                        StreamDeckScreen(
-                            onSettingsClick = { navController.navigate(Screen.Settings.name) }
-                        )
-                    }
-                    composable(Screen.Settings.name) {
-                        val viewModel: StreamDeckViewModel = hiltViewModel()
-                        val serverIp by viewModel.serverIp.collectAsState()
-                        SettingsScreen(
-                            serverIp = serverIp,
-                            onIpChanged = { newIp -> viewModel.onIpChanged(newIp) },
-                            onBackClick = { navController.popBackStack() }
-                        )
-                    }
-                    composable(Screen.Scenes.name) {
-                        ScenesScreen(
-                            modifier = Modifier.fillMaxSize()
-                        )
+                    val navBackStackEntry by navController.currentBackStackEntryAsState()
+                    val currentRoute = navBackStackEntry?.destination?.route
+
+                    StreamDeckRailButton(
+                        title = "Escenas",
+                        icon = Icons.Default.AutoAwesomeMosaic,
+                        isSelected = currentRoute == Screen.Scenes.name,
+                        selectedColor = Color(0xFF6EA7FD),
+                        onClick = { navController.navigate(Screen.Scenes.name) }
+                    )
+                    StreamDeckRailButton(
+                        title = "Musica",
+                        icon = Icons.Default.Audiotrack,
+                        isSelected = currentRoute == Screen.Deck.name,
+                        selectedColor = Color(0xFF2DD279),
+                        onClick = { navController.navigate(Screen.Deck.name) }
+                    )
+                    StreamDeckRailButton(
+                        title = "Twitch",
+                        icon = Icons.Default.Message,
+                        isSelected = false,
+                        selectedColor = Color(0xFFC19AFC),
+                        onClick = { /* TODO */ }
+                    )
+                    StreamDeckRailButton(
+                        title = "Audio",
+                        icon = Icons.Default.Speaker,
+                        isSelected = false,
+                        selectedColor = Color(0xFFFDA13A),
+                        onClick = { /* TODO */ }
+                    )
+                    StreamDeckRailButton(
+                        title = "Ajustes",
+                        icon = Icons.Default.Settings,
+                        isSelected = currentRoute == Screen.Settings.name,
+                        selectedColor = Color(0xFFA5A8B7),
+                        onClick = { navController.navigate(Screen.Settings.name) }
+                    )
+                }
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxSize()
+                ) {
+                    NavHost(
+                        navController = navController,
+                        startDestination = Screen.Scenes.name
+                    ) {
+                        composable(Screen.Deck.name) {
+                            StreamDeckScreen(
+                                onSettingsClick = { navController.navigate(Screen.Settings.name) }
+                            )
+                        }
+                        composable(Screen.Settings.name) {
+                            val viewModel: StreamDeckViewModel = hiltViewModel()
+                            val serverIp by viewModel.serverIp.collectAsState()
+                            SettingsScreen(
+                                serverIp = serverIp,
+                                onIpChanged = { newIp -> viewModel.onIpChanged(newIp) },
+                                onBackClick = { navController.popBackStack() }
+                            )
+                        }
+                        composable(Screen.Scenes.name) {
+                            ScenesScreen(
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
                     }
                 }
             }
