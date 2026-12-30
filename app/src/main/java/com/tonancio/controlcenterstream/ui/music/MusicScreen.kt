@@ -185,7 +185,7 @@ fun MusicScreen(
             // 👈 3. PANEL DERECHO: Cola de Reproducción SR (weight 1f)
             Column(
                 modifier = Modifier
-                    .weight(1f)
+                    .weight(1.3f)
                     .fillMaxHeight()
             ) {
                 Text(
