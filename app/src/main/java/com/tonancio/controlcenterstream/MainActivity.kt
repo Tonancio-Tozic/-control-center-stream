@@ -10,7 +10,8 @@ import dagger.hilt.android.AndroidEntryPoint
 enum class Screen {
     Deck,
     Settings,
-    Scenes
+    Scenes,
+    Music
 }
 
 @AndroidEntryPoint

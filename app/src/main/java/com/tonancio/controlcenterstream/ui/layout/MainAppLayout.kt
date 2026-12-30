@@ -27,6 +27,7 @@ import com.tonancio.controlcenterstream.Screen
 import com.tonancio.controlcenterstream.ui.components.StreamDeckRailButton
 import com.tonancio.controlcenterstream.ui.deck.StreamDeckScreen
 import com.tonancio.controlcenterstream.ui.deck.StreamDeckViewModel
+import com.tonancio.controlcenterstream.ui.music.MusicScreen
 import com.tonancio.controlcenterstream.ui.scenes.ScenesScreen
 import com.tonancio.controlcenterstream.ui.settings.SettingsScreen
 import com.tonancio.controlcenterstream.ui.theme.ControlCenterStreamTheme
@@ -57,16 +58,16 @@ fun MainAppLayout() {
                     StreamDeckRailButton(
                         title = "Musica",
                         icon = Icons.Default.Audiotrack,
-                        isSelected = currentRoute == Screen.Deck.name,
+                        isSelected = currentRoute == Screen.Music.name,
                         selectedColor = Color(0xFF2DD279),
-                        onClick = { navController.navigate(Screen.Deck.name) }
+                        onClick = { navController.navigate(Screen.Music.name) }
                     )
                     StreamDeckRailButton(
                         title = "Twitch",
                         icon = Icons.Default.Message,
                         isSelected = false,
                         selectedColor = Color(0xFFC19AFC),
-                        onClick = { /* TODO */ }
+                        onClick = { navController.navigate(Screen.Deck.name) }
                     )
                     StreamDeckRailButton(
                         title = "Audio",
@@ -109,6 +110,11 @@ fun MainAppLayout() {
                         }
                         composable(Screen.Scenes.name) {
                             ScenesScreen(
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                        composable(Screen.Music.name) {
+                            MusicScreen(
                                 modifier = Modifier.fillMaxSize()
                             )
                         }
