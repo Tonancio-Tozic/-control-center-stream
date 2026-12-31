@@ -24,6 +24,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.tonancio.controlcenterstream.Screen
+import com.tonancio.controlcenterstream.ui.audio.AudioScreen
 import com.tonancio.controlcenterstream.ui.components.StreamDeckRailButton
 import com.tonancio.controlcenterstream.ui.deck.StreamDeckScreen
 import com.tonancio.controlcenterstream.ui.deck.StreamDeckViewModel
@@ -73,9 +74,9 @@ fun MainAppLayout() {
                     StreamDeckRailButton(
                         title = "Audio",
                         icon = Icons.Default.Speaker,
-                        isSelected = false,
+                        isSelected = currentRoute == Screen.Audio.name,
                         selectedColor = Color(0xFFFDA13A),
-                        onClick = { navController.navigate(Screen.Deck.name) }
+                        onClick = { navController.navigate(Screen.Audio.name) }
                     )
                     StreamDeckRailButton(
                         title = "Ajustes",
@@ -123,6 +124,11 @@ fun MainAppLayout() {
                             TwitchScreen(
                                 modifier = Modifier.fillMaxSize(),
 //                                onIpChanged = { newIp -> viewModel.onIpChanged(newIp) }
+                            )
+                        }
+                        composable(Screen.Audio.name) {
+                            AudioScreen(
+                                modifier = Modifier.fillMaxSize(),
                             )
                         }
                     }

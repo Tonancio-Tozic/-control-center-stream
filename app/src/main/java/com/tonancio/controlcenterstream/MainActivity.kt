@@ -12,7 +12,8 @@ enum class Screen {
     Settings,
     Scenes,
     Music,
-    Twitch
+    Twitch,
+    Audio
 }
 
 @AndroidEntryPoint
