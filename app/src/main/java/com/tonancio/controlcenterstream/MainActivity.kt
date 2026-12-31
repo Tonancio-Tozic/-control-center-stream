@@ -11,7 +11,8 @@ enum class Screen {
     Deck,
     Settings,
     Scenes,
-    Music
+    Music,
+    Twitch
 }
 
 @AndroidEntryPoint

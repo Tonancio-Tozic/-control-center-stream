@@ -31,6 +31,7 @@ import com.tonancio.controlcenterstream.ui.music.MusicScreen
 import com.tonancio.controlcenterstream.ui.scenes.ScenesScreen
 import com.tonancio.controlcenterstream.ui.settings.SettingsScreen
 import com.tonancio.controlcenterstream.ui.theme.ControlCenterStreamTheme
+import com.tonancio.controlcenterstream.ui.twitch.TwitchScreen
 
 @Composable
 fun MainAppLayout() {
@@ -65,16 +66,16 @@ fun MainAppLayout() {
                     StreamDeckRailButton(
                         title = "Twitch",
                         icon = Icons.Default.Message,
-                        isSelected = false,
+                        isSelected = currentRoute == Screen.Twitch.name,
                         selectedColor = Color(0xFFC19AFC),
-                        onClick = { navController.navigate(Screen.Deck.name) }
+                        onClick = { navController.navigate(Screen.Twitch.name) }
                     )
                     StreamDeckRailButton(
                         title = "Audio",
                         icon = Icons.Default.Speaker,
                         isSelected = false,
                         selectedColor = Color(0xFFFDA13A),
-                        onClick = { /* TODO */ }
+                        onClick = { navController.navigate(Screen.Deck.name) }
                     )
                     StreamDeckRailButton(
                         title = "Ajustes",
@@ -116,6 +117,12 @@ fun MainAppLayout() {
                         composable(Screen.Music.name) {
                             MusicScreen(
                                 modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                        composable(Screen.Twitch.name) {
+                            TwitchScreen(
+                                modifier = Modifier.fillMaxSize(),
+//                                onIpChanged = { newIp -> viewModel.onIpChanged(newIp) }
                             )
                         }
                     }

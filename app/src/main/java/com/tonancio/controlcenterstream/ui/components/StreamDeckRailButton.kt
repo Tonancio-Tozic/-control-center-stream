@@ -36,8 +36,8 @@ fun StreamDeckRailButton(
         shape = RoundedCornerShape(16.dp),
         color = if (isSelected) selectedColor else unselectedColor,
         modifier = modifier
-            .width(84.dp)
-            .height(76.dp)
+            .width(66.dp)
+            .height(62.dp)
             .padding(vertical = 4.dp)
     ) {
         Column(
@@ -51,13 +51,13 @@ fun StreamDeckRailButton(
                 imageVector = icon,
                 contentDescription = title,
                 tint = if (isSelected) Color.Black else Color(0xFFA0A0B0),
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(22.dp)
             )
             Spacer(modifier = Modifier.height(4.dp))
             Text(
                 text = title,
                 color = if (isSelected) Color.Black else Color(0xFFA0A0B0),
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold
             )
         }

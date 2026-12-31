@@ -19,6 +19,7 @@ class UserPreferencesRepository (private val context: Context){
         private val SERVER_OBS_IP_KEY = stringPreferencesKey("server_obs_ip")
     }
 
+
     // 3. Leer la IP como un Flow asíncrono (devuelve "192.168.1.10:5000" por defecto si no existe)
     val serverIp: Flow<String> = context.dataStore.data.map { preferences ->
         preferences[SERVER_IP_KEY] ?: "192.168.1.10:5000"
