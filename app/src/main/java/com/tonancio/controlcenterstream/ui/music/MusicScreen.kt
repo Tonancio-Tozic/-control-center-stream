@@ -22,6 +22,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -112,7 +113,7 @@ fun MusicScreen(
                         color = Color.White
                     )
                     Text(
-                        text = "VLC · $timeStr / $lengthStr",
+                        text = "$timeStr / $lengthStr",
                         style = MaterialTheme.typography.bodySmall,
                         color = Color.Gray,
                         modifier = Modifier.padding(vertical = 4.dp)
@@ -144,11 +145,11 @@ fun MusicScreen(
                             backgroundColor = control.color,
                             icon = control.icon,
                             onClick = {
-                                viewModel.onVolumeChanged(nowPlaying.volume)
+                                viewModel.onButtonPressed(control)
                             },
                             aspectRatio = null,
                             modifier = Modifier
-                                .fillMaxHeight() // 👈 Hace que los 3 botones sean tarjetas altas verticales
+                                .fillMaxHeight() //
                                 .weight(1f)
                         )
                     }
@@ -177,7 +178,12 @@ fun MusicScreen(
                             viewModel.onVolumeChanged(newValue.toInt())
                         },
                         valueRange = 0f..100f,
-                        modifier = Modifier.weight(1f)
+                        modifier = Modifier.weight(1f),
+                        colors = SliderDefaults.colors(
+                            thumbColor = Color(0xFF2DD279),
+                            activeTrackColor = Color(0xFF2DD279),
+                            inactiveTrackColor = Color(0xFF1C1C24)
+                        )
                     )
                 }
             }

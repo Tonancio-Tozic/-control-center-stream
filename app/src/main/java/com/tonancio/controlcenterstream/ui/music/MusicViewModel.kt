@@ -6,6 +6,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.tonancio.controlcenterstream.data.network.StreamDeckNetworkClient
+import com.tonancio.controlcenterstream.data.preferences.UserPreferencesRepository
 import com.tonancio.controlcenterstream.models.DeckButtonConfig
 import com.tonancio.controlcenterstream.models.NowPlayingState
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -18,8 +19,10 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
+
 @HiltViewModel
 class MusicViewModel @Inject constructor(
+    private val repository: UserPreferencesRepository,
     private val networkClient: StreamDeckNetworkClient
 ): ViewModel() {
 
@@ -40,6 +43,11 @@ class MusicViewModel @Inject constructor(
 
 
     init {
+        viewModelScope.launch {
+            repository.serverIp.collect { ip ->
+                _serverIp.value = ip
+            }
+        }
         startNowPlayingPolling()
     }
 
@@ -82,5 +90,10 @@ class MusicViewModel @Inject constructor(
         }
     }
 
+    fun onButtonPressed(button: DeckButtonConfig) {
+        viewModelScope.launch {
+            val response = networkClient.getRequest(_serverIp.value, button.actionText)
+        }
+    }
 
 }
